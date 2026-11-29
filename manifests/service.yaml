@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: playground
+spec:
+  selector: { app: playground }            # send traffic to the Pods above
+  ports: [{ port: 8888, targetPort: 8888 }]   # Service port 8888 -> container port 8888

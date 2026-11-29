@@ -1,0 +1,16 @@
+apiVersion: apps/v1                # Deployment API
+kind: Deployment
+metadata:
+  name: playground                 # object name
+spec:
+  replicas: 1                      # one Pod is enough
+  selector:
+    matchLabels: { app: playground }   # manage Pods labelled app=playground
+  template:
+    metadata:
+      labels: { app: playground }  # the Pod label; must match the selector
+    spec:
+      containers:
+        - name: playground         # container name
+          image: wil42/playground:v1       # THE VERSION: the only place the tag lives
+          ports: [{ containerPort: 8888 }] # the app listens on 8888

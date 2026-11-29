@@ -1,0 +1,14 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: playground
+spec:
+  rules:
+    - http:                                # no host: match any request that arrives
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: playground          # forward to the Service
+                port: { number: 8888 }
