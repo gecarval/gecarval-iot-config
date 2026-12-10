@@ -12,5 +12,5 @@ spec:
     spec:
       containers:
         - name: playground # container name
-          image: wil42/playground:v1 # THE VERSION: the only place the tag lives
+          image: wil42/playground:v1.1 # THE VERSION: the only place the tag lives
           ports: [{ containerPort: 8888 }] # the app listens on 8888
